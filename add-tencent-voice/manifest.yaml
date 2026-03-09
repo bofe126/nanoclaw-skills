@@ -1,0 +1,16 @@
+name: tencent-voice
+version: 1.0.0
+description: Voice interaction using Tencent Cloud ASR and Edge TTS
+
+structured_outcomes:
+  npm_dependencies:
+    tencentcloud-sdk-nodejs: ^4.0.0
+    edge-tts: ^6.1.0
+  env_additions:
+    - TENCENT_SECRET_ID
+    - TENCENT_SECRET_KEY
+    - TENCENT_REGION
+    - EDGE_TTS_VOICE
+    - EDGE_TTS_RATE
+    - EDGE_TTS_VOLUME
+  test: npx vitest run .claude/skills/add-tencent-voice/tests/tencent-voice.test.ts
