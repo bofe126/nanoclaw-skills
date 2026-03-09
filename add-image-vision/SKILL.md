@@ -1,11 +1,19 @@
 ---
 name: add-image-vision
-description: Add image vision to NanoClaw agents. Resizes and processes WhatsApp image attachments, then sends them to Claude as multimodal content blocks.
+description: Add image vision to NanoClaw agents. Resizes and processes image attachments from WhatsApp and Telegram, then sends them to Claude as multimodal content blocks.
 ---
 
 # Image Vision Skill
 
-Adds the ability for NanoClaw agents to see and understand images sent via WhatsApp. Images are downloaded, resized with sharp, saved to the group workspace, and passed to the agent as base64-encoded multimodal content blocks.
+Adds the ability for NanoClaw agents to see and understand images sent via WhatsApp and Telegram. Images are downloaded, resized with sharp, saved to the group workspace, and passed to the agent as base64-encoded multimodal content blocks.
+
+## Features
+
+- **Multi-channel support**: Works with WhatsApp and Telegram
+- **Multiple images per session**: Correctly handles multiple images in the same conversation
+- **IPC image piping**: Images sent while container is running are properly loaded via IPC
+- **Automatic resizing**: Images are resized to max 1024px dimension and converted to JPEG
+- **Caption support**: Image captions are preserved and sent with the image reference
 
 ## Phase 1: Pre-flight
 
@@ -51,20 +59,34 @@ Adds the ability for NanoClaw agents to see and understand images sent via Whats
 
 3. Restart the service:
    ```bash
+   # macOS
    launchctl kickstart -k gui/$(id -u)/com.nanoclaw
+
+   # Linux
+   systemctl --user restart nanoclaw
+
+   # Manual
+   pkill -f "node.*dist/index.js" && nohup node dist/index.js > /dev/null 2>&1 &
    ```
 
 ## Phase 4: Verify
 
-1. Send an image in a registered WhatsApp group
+1. Send an image in a registered WhatsApp or Telegram group
 2. Check the agent responds with understanding of the image content
-3. Check logs for "Processed image attachment":
+3. Send multiple images in the same session to verify IPC piping works
+4. Check logs for image processing:
    ```bash
-   tail -50 groups/*/logs/container-*.log
+   # Container logs
+   docker logs $(docker ps --filter "name=nanoclaw" --format "{{.Names}}" | head -1)
+
+   # Check saved images
+   ls -lh groups/*/attachments/
    ```
 
 ## Troubleshooting
 
-- **"Image - download failed"**: Check WhatsApp connection stability. The download may timeout on slow connections.
+- **"Image - download failed"**: Check channel connection stability. The download may timeout on slow connections.
 - **"Image - processing failed"**: Sharp may not be installed correctly. Run `npm ls sharp` to verify.
 - **Agent doesn't mention image content**: Check container logs for "Loaded image" messages. If missing, ensure agent-runner source was synced to group caches.
+- **Second image not recognized**: Ensure you've applied the IPC image piping fix (group-queue.ts and agent-runner/src/index.ts changes).
+- **Telegram images not working**: Verify the bot has permission to download files from Telegram API.

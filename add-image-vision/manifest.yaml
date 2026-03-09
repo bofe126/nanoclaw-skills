@@ -1,6 +1,6 @@
 skill: add-image-vision
-version: 1.1.0
-description: "Add image vision to NanoClaw agents via WhatsApp image attachments"
+version: 1.2.0
+description: "Add image vision to NanoClaw agents via WhatsApp and Telegram image attachments"
 core_version: 1.2.8
 adds:
   - src/image.ts
@@ -8,8 +8,10 @@ adds:
 modifies:
   - src/channels/whatsapp.ts
   - src/channels/whatsapp.test.ts
+  - src/channels/telegram.ts
   - src/container-runner.ts
   - src/index.ts
+  - src/group-queue.ts
   - container/agent-runner/src/index.ts
 structured:
   npm_dependencies:
@@ -18,3 +20,4 @@ structured:
 conflicts: []
 depends: []
 test: "npx vitest run --config vitest.skills.config.ts .claude/skills/add-image-vision/tests/image-vision.test.ts"
+
