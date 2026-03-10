@@ -255,6 +255,54 @@ Available regions:
 - `ap-shanghai` - Shanghai
 - `ap-beijing` - Beijing
 
+### Intelligent Voice Reply Modes
+
+The skill supports multiple voice reply modes for flexible interaction:
+
+**Auto Mode (Recommended):**
+```bash
+VOICE_REPLY_MODE=auto
+VOICE_REPLY_WITH_TEXT=true
+```
+- User sends text → Bot replies with text
+- User sends voice → Bot replies with voice + text
+
+**Always Mode:**
+```bash
+VOICE_REPLY_MODE=always
+```
+- Bot always replies with voice + text regardless of input
+
+**Never Mode:**
+```bash
+VOICE_REPLY_MODE=never
+```
+- Bot always replies with text only
+
+**Keyword Mode:**
+```bash
+VOICE_REPLY_MODE=keyword
+```
+- Bot replies with text by default
+- User can request voice by saying "只用语音" or "语音和文字"
+
+**User Control Keywords:**
+Users can override the mode temporarily:
+- "只用语音" - Voice only
+- "只用文字" - Text only
+- "语音和文字" - Both voice and text
+
+For detailed documentation, see `VOICE_REPLY_MODES.md`.
+
+### Agent Awareness
+
+When users send voice messages, the system automatically injects context into the Agent's prompt:
+- Agent knows the user sent voice
+- Agent knows its reply will be converted to voice
+- Agent can correctly answer "can you send voice?" questions
+
+This solves the issue where Claude would say "I can't send voice" while actually sending voice.
+
 ## Troubleshooting
 
 ### Voice transcription fails

@@ -203,9 +203,26 @@ EDGE_TTS_VOICE=zh-CN-XiaoxiaoNeural
 EDGE_TTS_RATE=+0%
 EDGE_TTS_VOLUME=+0%
 
-# 启用语音回复
-ENABLE_VOICE_REPLY=true
+# 语音回复模式（推荐使用智能模式）
+VOICE_REPLY_MODE=auto              # auto/always/never/keyword
+VOICE_REPLY_WITH_TEXT=true         # 语音时是否同时发送文字
+
+# 向后兼容（已废弃，建议使用上面的新配置）
+# ENABLE_VOICE_REPLY=true
 ```
+
+**模式说明：**
+- `auto`（推荐）：用户发文字→回文字，用户发语音→回语音+文字
+- `always`：总是回复语音+文字
+- `never`：总是只回复文字
+- `keyword`：默认文字，用户说"只用语音"时才发语音
+
+**用户控制关键词：**
+- "只用语音" - 仅语音回复
+- "只用文字" - 仅文字回复
+- "语音和文字" - 双模式回复
+
+详细说明见 `VOICE_REPLY_MODES.md`。
 
 ## 六、构建和重启（2 分钟）
 
